@@ -43,6 +43,21 @@ const Experience = () => {
               </ul>
             </div>
           </div>
+
+          <div className="timeline-item left">
+            <div className="timeline-dot"></div>
+            <div className="timeline-content glass-card">
+              <span className="time-tag">Nov 2024 – Dec 2024 & Jan 2025 – Jun 2025</span>
+              <h3>Software Intern</h3>
+              <h4 className="company-name">Aryana Software Cell, CT Group of Institutions</h4>
+              <p>Completed an intensive internship focusing on software development and team collaboration:</p>
+              <ul className="exp-details">
+                <li>Demonstrated a keen interest in learning new technologies and software development practices.</li>
+                <li>Maintained a positive attitude towards assigned responsibilities and project deliverables.</li>
+                <li>Collaborated within the software cell to build and manage institutional technical projects.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>

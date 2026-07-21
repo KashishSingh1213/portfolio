@@ -1,8 +1,38 @@
 import React, { useState } from 'react';
 import { Cpu, Monitor, Server, Database, Cloud, Link2, GitBranch, Search, BrainCircuit, Sparkles, Terminal, ShieldAlert, Key, MessageSquare, Table, Flame, Compass, HelpCircle, HardDrive, RefreshCw } from 'lucide-react';
+import gsap from 'gsap';
 
 const Expertise = () => {
   const [activeTab, setActiveTab] = useState('ai-tab');
+  const containerRef = React.useRef(null);
+
+  React.useEffect(() => {
+    let ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray('.skill-card');
+      if (cards.length === 0) return;
+      
+      const half = Math.ceil(cards.length / 2);
+      const topHalf = cards.slice(0, half);
+      const leftHalf = cards.slice(half);
+
+      const tl = gsap.timeline();
+
+      // Animate top half (top to bottom)
+      tl.fromTo(topHalf, 
+        { y: -100, opacity: 0 }, 
+        { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
+      )
+      // Animate left half (left to right)
+      .fromTo(leftHalf, 
+        { x: -100, opacity: 0 }, 
+        { x: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out' },
+        "<" // Start at the same time as the previous animation
+      );
+
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [activeTab]);
 
   const tabs = [
     { id: 'ai-tab', label: 'AI & GenAI', icon: Cpu },
@@ -57,7 +87,7 @@ const Expertise = () => {
   };
 
   return (
-    <section id="expertise" className="expertise-section scroll-offset">
+    <section id="expertise" className="expertise-section scroll-offset" ref={containerRef}>
       <div className="container">
         <div className="section-header text-center">
           <span className="section-tag">My Toolkit</span>

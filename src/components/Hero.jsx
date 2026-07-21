@@ -1,8 +1,25 @@
 import React, { useState } from 'react';
 import { Send, Code, Download, ExternalLink, Monitor, Smartphone, Cpu } from 'lucide-react';
+import gsap from 'gsap';
 
 const Hero = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const leftColRef = React.useRef(null);
+  const rightColRef = React.useRef(null);
+
+  React.useEffect(() => {
+    // Text comes from right
+    gsap.fromTo(leftColRef.current,
+      { x: 100, opacity: 0 },
+      { x: 0, opacity: 1, duration: 1.2, ease: 'power3.out', delay: 0.2 }
+    );
+
+    // Images come from left
+    gsap.fromTo(rightColRef.current,
+      { x: -100, opacity: 0 },
+      { x: 0, opacity: 1, duration: 1.2, ease: 'power3.out', delay: 0.4 }
+    );
+  }, []);
 
   const heroProjects = [
     {
@@ -49,7 +66,7 @@ const Hero = () => {
       <div className="container hero-grid">
         
         {/* Left Side: Bio & Info */}
-        <div className="hero-info">
+        <div className="hero-info" ref={leftColRef}>
           <div className="badge-new">
             <span className="pulse-dot"></span> Available for Freelance &amp; AI Roles
           </div>
@@ -108,7 +125,7 @@ const Hero = () => {
         </div>
 
         {/* Right Side: High-Fidelity Visual Workspace Showcase */}
-        <div className="hero-visual">
+        <div className="hero-visual" ref={rightColRef}>
           <div className="showcase-container">
             
             {/* Top Interactive Tabs */}
@@ -192,11 +209,7 @@ const Hero = () => {
 
       </div>
       
-      <button onClick={() => handleScrollTo('about')} className="scroll-indicator" aria-label="Scroll Down" style={{ background: 'none', border: 'none' }}>
-        <span className="mouse-icon">
-          <span className="wheel"></span>
-        </span>
-      </button>
+
     </section>
   );
 };

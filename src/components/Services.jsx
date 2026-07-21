@@ -1,7 +1,56 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Globe, Atom, Laptop, Bot, ShieldAlert, Gauge, Smartphone } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Services = () => {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      // Select all lucide icons in the bento cards
+      const svgs = gsap.utils.toArray('.svc-icon-wrap svg');
+
+      svgs.forEach((svg, i) => {
+        const paths = svg.querySelectorAll('path, circle, rect, line, polyline, polygon');
+        
+        // 1. Setup SVG Draw Animation (Stroke Animation)
+        // We set a large dash array that will cover most icon paths
+        gsap.set(paths, { strokeDasharray: 300, strokeDashoffset: 300, fill: 'transparent' });
+
+        // 2. Animate the stroke (SVG Draw / Path Animation)
+        gsap.to(paths, {
+          strokeDashoffset: 0,
+          duration: 2,
+          ease: 'power2.inOut',
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: svg,
+            start: 'top 90%',
+            toggleActions: 'play none none none'
+          }
+        });
+
+        // 3. SVG Fill Animation / Logo Reveal effect
+        // We fill it with a soft accent color after it draws
+        gsap.to(paths, {
+          fill: 'rgba(59, 130, 246, 0.2)', // Soft blue fill
+          duration: 1.5,
+          delay: 1.5,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: svg,
+            start: 'top 90%',
+            toggleActions: 'play none none none'
+          }
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
   const servicesList = [
     {
       id: 'ai-int',
@@ -185,7 +234,7 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="services-section scroll-offset">
+    <section id="services" className="services-section scroll-offset" ref={sectionRef}>
       <div className="container">
         <div className="section-header text-center">
           <span className="section-tag">What I Do</span>

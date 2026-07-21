@@ -1,8 +1,45 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
+  const sectionRef = useRef(null);
+  const leftGridRef = useRef(null);
+  const rightTextRef = useRef(null);
+
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        }
+      });
+
+      // Left side images animate from left, staggering to form the grid
+      const gridItems = leftGridRef.current.children;
+      
+      tl.fromTo(gridItems, 
+        { x: -200, opacity: 0 }, 
+        { x: 0, opacity: 1, duration: 1, stagger: 0.2, ease: 'back.out(1.2)' }
+      )
+      // Right side text animates from right
+      .fromTo(rightTextRef.current, 
+        { x: 200, opacity: 0 }, 
+        { x: 0, opacity: 1, duration: 1.2, ease: 'power3.out' },
+        "-=0.8" // Start slightly early
+      );
+
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="about" className="about-section scroll-offset">
+    <section id="about" className="about-section scroll-offset" ref={sectionRef}>
       <div className="container">
         <div className="section-header text-center">
           <span className="section-tag">About Me</span>
@@ -13,7 +50,7 @@ const About = () => {
         <div className="about-grid">
           {/* Developer Collage visual column */}
           <div className="about-visual">
-            <div className="about-collage">
+            <div className="about-collage" ref={leftGridRef}>
               {/* Top-Left Accent Dot */}
               <div className="collage-accent-dot">
                 <span className="accent-dot-inner"></span>
@@ -42,7 +79,7 @@ const About = () => {
           </div>
 
           {/* Biography Content */}
-          <div className="about-content">
+          <div className="about-content" ref={rightTextRef}>
             <h3>
               I'm a passionate <span className="gradient-text">Full Stack AI Engineer</span> specializing in modern web technologies and Artificial Intelligence.
             </h3>
