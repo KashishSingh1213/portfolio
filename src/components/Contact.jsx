@@ -33,7 +33,7 @@ const Contact = () => {
     return re.test(String(email).toLowerCase());
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Perform validation
@@ -52,20 +52,44 @@ const Contact = () => {
       return;
     }
 
-    // Process Submission (Mock AJAX Call)
+    // Process Submission using Web3Forms
     setIsSubmitting(true);
     
-    setTimeout(() => {
-      setIsSubmitting(false);
-      triggerToast('Your message has been sent successfully!', 'success');
-      // Reset Form
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "7a4cd41b-1f34-4bdf-a92f-83858f3a549b",
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        }),
       });
-    }, 1800);
+
+      const result = await response.json();
+
+      if (result.success) {
+        triggerToast('Your message has been sent successfully!', 'success');
+        // Reset Form
+        setFormData({
+          name: '',
+          email: '',
+          subject: '',
+          message: ''
+        });
+      } else {
+        triggerToast('Failed to send message.', 'error');
+      }
+    } catch (error) {
+      triggerToast('Something went wrong. Please try again later.', 'error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const triggerToast = (message, type = 'success') => {
